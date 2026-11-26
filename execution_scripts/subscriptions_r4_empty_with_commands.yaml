@@ -8,15 +8,12 @@ sessions:
 
 comparison_config:
   normalized_strings:
-    - replacement: <INFERNO_HOST>
-      patterns:
-        - http://localhost:4567/inferno # local inferno core ruby
-        - http://localhost:4567 # local ruby
-        - http://localhost # local docker
-        - https://inferno.healthit.gov/suites # prod
-        - https://inferno-qa.healthit.gov/suites # qa
     - replacement: <UUID>
       pattern: /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
+    - replacement: <TOPIC_CANONICAL_PREFIX>
+      pattern: https://inferno.healthit.gov/suites/custom/subscriptions_r5_backport_r4_client/topics
+    - replacement: <TOPIC_CANONICAL_PREFIX>
+      pattern: https://inferno-qa.healthit.gov/suites/custom/subscriptions_r5_backport_r4_client/topics
 
 steps:
   - session: client

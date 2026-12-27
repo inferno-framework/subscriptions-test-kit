@@ -1,5 +1,98 @@
 [
   {
+    "test_suite_id": "subscriptions_r5_backport_r4_server",
+    "result": "skip",
+    "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "empty_subscription_resource"
+      },
+      {
+        "name": "full_resource_subscription_resource"
+      },
+      {
+        "name": "id_only_subscription_resource"
+      },
+      {
+        "name": "smart_auth_info",
+        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "subscription_resource",
+        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
+      },
+      {
+        "name": "unsupported_subscription_channel_endpoint"
+      },
+      {
+        "name": "unsupported_subscription_channel_payload_combo"
+      },
+      {
+        "name": "unsupported_subscription_channel_type"
+      },
+      {
+        "name": "unsupported_subscription_filter"
+      },
+      {
+        "name": "unsupported_subscription_payload_type"
+      },
+      {
+        "name": "unsupported_subscription_topic"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
+      }
+    ]
+  },
+  {
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "smart_auth_info",
+        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "subscription_resource",
+        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
+      }
+    ]
+  },
+  {
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow-subscriptions_r4_server_interaction",
+    "result": "pass",
+    "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "smart_auth_info",
+        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "subscription_resource",
+        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
+      }
+    ]
+  },
+  {
     "test_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow-subscriptions_r4_server_interaction-subscriptions_r4_server_subscription_conformance",
     "result": "pass",
     "inputs": [
@@ -116,20 +209,12 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow-subscriptions_r4_server_interaction",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow-subscriptions_r4_server_interaction_verification",
     "result": "pass",
     "inputs": [
       {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "subscription_resource",
-        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
       },
       {
         "name": "url",
@@ -218,34 +303,12 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow-subscriptions_r4_server_interaction_verification",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_capability_statement",
     "result": "pass",
     "inputs": [
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "url",
-        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
-      }
-    ]
-  },
-  {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_workflow",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "smart_auth_info",
-        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "subscription_resource",
-        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
       },
       {
         "name": "url",
@@ -308,9 +371,64 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_capability_statement",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification",
     "result": "pass",
     "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "empty_subscription_resource"
+      },
+      {
+        "name": "full_resource_subscription_resource"
+      },
+      {
+        "name": "id_only_subscription_resource"
+      },
+      {
+        "name": "smart_auth_info",
+        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
+      }
+    ]
+  },
+  {
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content",
+    "result": "skip",
+    "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "empty_subscription_resource"
+      },
+      {
+        "name": "smart_auth_info",
+        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "url",
+        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
+      }
+    ]
+  },
+  {
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content-subscriptions_r4_server_empty_content_interaction",
+    "result": "skip",
+    "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "empty_subscription_resource"
+      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -381,16 +499,9 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content-subscriptions_r4_server_empty_content_interaction",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content-subscriptions_r4_server_empty_content_interaction_verification",
     "result": "skip",
     "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "empty_subscription_resource"
-      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -447,9 +558,16 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content-subscriptions_r4_server_empty_content_interaction_verification",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content",
     "result": "skip",
     "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "id_only_subscription_resource"
+      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -461,7 +579,7 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_empty_content",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content-subscriptions_r4_server_id_only_content_interaction",
     "result": "skip",
     "inputs": [
       {
@@ -469,7 +587,7 @@
         "value": "SAMPLE_TOKEN"
       },
       {
-        "name": "empty_subscription_resource"
+        "name": "id_only_subscription_resource"
       },
       {
         "name": "smart_auth_info",
@@ -541,16 +659,9 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content-subscriptions_r4_server_id_only_content_interaction",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content-subscriptions_r4_server_id_only_content_interaction_verification",
     "result": "skip",
     "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "id_only_subscription_resource"
-      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -607,9 +718,16 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content-subscriptions_r4_server_id_only_content_interaction_verification",
-    "result": "skip",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content",
+    "result": "pass",
     "inputs": [
+      {
+        "name": "access_token",
+        "value": "SAMPLE_TOKEN"
+      },
+      {
+        "name": "full_resource_subscription_resource"
+      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -621,7 +739,7 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_id_only_content",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content-subscriptions_r4_server_full_resource_content_interaction",
     "result": "skip",
     "inputs": [
       {
@@ -629,7 +747,7 @@
         "value": "SAMPLE_TOKEN"
       },
       {
-        "name": "id_only_subscription_resource"
+        "name": "full_resource_subscription_resource"
       },
       {
         "name": "smart_auth_info",
@@ -708,16 +826,9 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content-subscriptions_r4_server_full_resource_content_interaction",
-    "result": "skip",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content-subscriptions_r4_server_full_resource_content_interaction_verification",
+    "result": "pass",
     "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "full_resource_subscription_resource"
-      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -843,57 +954,9 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content-subscriptions_r4_server_full_resource_content_interaction_verification",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_handshake_heartbeat",
     "result": "pass",
     "inputs": [
-      {
-        "name": "smart_auth_info",
-        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "url",
-        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
-      }
-    ]
-  },
-  {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification-subscriptions_r4_server_full_resource_content",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "full_resource_subscription_resource"
-      },
-      {
-        "name": "smart_auth_info",
-        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "url",
-        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
-      }
-    ]
-  },
-  {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_event_notification",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "empty_subscription_resource"
-      },
-      {
-        "name": "full_resource_subscription_resource"
-      },
-      {
-        "name": "id_only_subscription_resource"
-      },
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
@@ -974,7 +1037,7 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_handshake_heartbeat",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_status_operation",
     "result": "pass",
     "inputs": [
       {
@@ -1054,12 +1117,34 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_status_operation",
-    "result": "pass",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_subscription_rejection",
+    "result": "skip",
     "inputs": [
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
+      },
+      {
+        "name": "subscription_resource",
+        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
+      },
+      {
+        "name": "unsupported_subscription_channel_endpoint"
+      },
+      {
+        "name": "unsupported_subscription_channel_payload_combo"
+      },
+      {
+        "name": "unsupported_subscription_channel_type"
+      },
+      {
+        "name": "unsupported_subscription_filter"
+      },
+      {
+        "name": "unsupported_subscription_payload_type"
+      },
+      {
+        "name": "unsupported_subscription_topic"
       },
       {
         "name": "url",
@@ -1226,83 +1311,12 @@
     ]
   },
   {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_subscription_rejection",
-    "result": "skip",
+    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_update_delete",
+    "result": "pass",
     "inputs": [
       {
         "name": "smart_auth_info",
         "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "subscription_resource",
-        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
-      },
-      {
-        "name": "unsupported_subscription_channel_endpoint"
-      },
-      {
-        "name": "unsupported_subscription_channel_payload_combo"
-      },
-      {
-        "name": "unsupported_subscription_channel_type"
-      },
-      {
-        "name": "unsupported_subscription_filter"
-      },
-      {
-        "name": "unsupported_subscription_payload_type"
-      },
-      {
-        "name": "unsupported_subscription_topic"
-      },
-      {
-        "name": "url",
-        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
-      }
-    ]
-  },
-  {
-    "test_suite_id": "subscriptions_r5_backport_r4_server",
-    "result": "skip",
-    "inputs": [
-      {
-        "name": "access_token",
-        "value": "SAMPLE_TOKEN"
-      },
-      {
-        "name": "empty_subscription_resource"
-      },
-      {
-        "name": "full_resource_subscription_resource"
-      },
-      {
-        "name": "id_only_subscription_resource"
-      },
-      {
-        "name": "smart_auth_info",
-        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "subscription_resource",
-        "value": "{\n  \"resourceType\" : \"Subscription\",\n  \"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription\"]\n  },\n  \"status\" : \"requested\",\n  \"end\" : \"<TIMESTAMP>\",\n  \"reason\" : \"R4 Topic-Based Workflow Subscription for Patient Admission\",\n  \"criteria\" : \"<TOPIC_CANONICAL_PREFIX>/patient-admission\",\n  \"_criteria\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria\",\n      \"valueString\" : \"Encounter.patient=Patient/123\"\n    }]\n  },\n  \"channel\" : {\n    \"extension\" : [{\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-timeout\",\n      \"valueUnsignedInt\" : 60\n    },\n    {\n      \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-max-count\",\n      \"valuePositiveInt\" : 20\n    }],\n    \"type\" : \"rest-hook\",\n    \"header\": [\"Authorization: Bearer SAMPLE_TOKEN\"],\n    \"endpoint\" : \"<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_server/subscription/channel/notification_listener\",\n    \"payload\" : \"application/fhir+json\",\n    \"_payload\" : {\n      \"extension\" : [{\n        \"url\" : \"http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content\",\n        \"valueCode\" : \"full-resource\"\n      }]\n    }\n  }\n}"
-      },
-      {
-        "name": "unsupported_subscription_channel_endpoint"
-      },
-      {
-        "name": "unsupported_subscription_channel_payload_combo"
-      },
-      {
-        "name": "unsupported_subscription_channel_type"
-      },
-      {
-        "name": "unsupported_subscription_filter"
-      },
-      {
-        "name": "unsupported_subscription_payload_type"
-      },
-      {
-        "name": "unsupported_subscription_topic"
       },
       {
         "name": "url",
@@ -1421,20 +1435,6 @@
         "verb": "post",
         "url": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir/Subscription",
         "status": 201
-      }
-    ]
-  },
-  {
-    "test_group_id": "subscriptions_r5_backport_r4_server-subscriptions_r4_server_update_delete",
-    "result": "pass",
-    "inputs": [
-      {
-        "name": "smart_auth_info",
-        "value": "{\"auth_type\":\"public\",\"access_token\":\"SAMPLE_TOKEN\",\"issue_time\":\"<TIMESTAMP>\",\"name\":\"smart_auth_info\"}"
-      },
-      {
-        "name": "url",
-        "value": "<INFERNO_BASE_URL>/custom/subscriptions_r5_backport_r4_client/fhir"
       }
     ]
   }
